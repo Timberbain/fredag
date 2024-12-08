@@ -35,7 +35,7 @@ export default async function Home() {
       {isFriday && (
         <div className="ml-auto mr-auto h-96 w-96 border border-gray-50 shadow-zinc-950 drop-shadow-md">
           <Image
-            src="/grodan/fg-sign.jpg"
+            src="/grodan/image.jpg"
             alt="Friday"
             width={500}
             height={500}
