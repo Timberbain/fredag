@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useState } from 'react';
 import ConfettiExplosion from './components/confetti';
 
 function isTodayFriday(): boolean {
@@ -8,10 +9,20 @@ function isTodayFriday(): boolean {
 }
 
 export default function Fredag() {
-  const isFriday = isTodayFriday();
+  const [isFriday, setIsFriday] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    setIsFriday(isTodayFriday());
+  }, []);
+
+  // const isFriday = isTodayFriday();
   let phrase = 'Det är inte fredag';
   if (isFriday) {
     phrase = 'Det är fredag mina bekanta';
+  }
+
+  if (isFriday === null) {
+    return;
   }
 
   return (
